@@ -743,6 +743,13 @@ body.reveal-armed [data-reveal].reveal-in {
 .compare tbody th { font-weight: 600; color: var(--text); width: 34%; }
 .compare td { color: var(--text-muted); }
 .compare td.is-ceramic { color: var(--text); font-weight: 600; background: #F7FBFE; }
+/* Phones: fit all three columns on screen instead of scrolling sideways */
+@media (max-width: 699px) {
+  .compare { min-width: 0; font-size: 13px; }
+  .compare th, .compare td { padding: 11px 10px; line-height: 1.35; }
+  .compare thead th { font-size: 11px; letter-spacing: 0.04em; }
+  .compare tbody th { width: 30%; }
+}
 
 .steps { list-style: none; display: grid; grid-template-columns: 1fr; gap: 12px; counter-reset: step; }
 .step {
