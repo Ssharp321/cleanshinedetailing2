@@ -1,0 +1,1382 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400&display=swap">
+    <link rel="preload" href="/resources/hero.webp" as="image" fetchpriority="high">
+    <meta name="description" content="Ceramic coating in the East Valley. 1-year coatings from $500 and 8-year coatings from $1,200, done at your home or office. 5-star rated on Google. No deposit. Get a free quote.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/png" href="/resources/main-logo-cropped.webp">
+    <title>Ceramic Coating - Clean Shine Detailing</title>
+    <style>
+:root {
+  --accent: #44B5EE;
+  --accent-dark: #1c7fb0;
+  --accent-tint: #EEF8FD;
+  --accent-tint2: #D9F0FB;
+  --navy: #0c2048;
+  --text: #000000;
+  --text-light: #ffffff;
+  --text-muted: #4D4D4D;
+  --text-faint: #6E6E6E;
+  --google-star: #FBBC04;
+  --bg: #F2F2F2;
+  --bg-dark: #E6E6E6;
+  --bg-light: #FFFFFF;
+  --border: #E2E2E2;
+
+  --font: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  --radius-pill: 999px;
+
+  --side-padding: 16px;
+  --section-padding: 40px;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg-light);
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 76px; /* space for sticky mobile CTA bar */
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+[tabindex="-1"]:focus { outline: none; }
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  background: var(--text);
+  color: var(--text-light);
+  padding: 12px 18px;
+  border-radius: 8px;
+  z-index: 1000;
+  text-decoration: none;
+  font-weight: 600;
+  transition: top 0.15s ease;
+}
+.skip-link:focus { top: 12px; }
+
+/* ---------- ATTENTION BAR (above the header, scrolls away while the header sticks) ---------- */
+.attention-bar {
+  padding: 8px var(--side-padding);
+  background: var(--navy);
+  color: var(--text-light);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+.attention-bar strong { color: var(--accent); font-weight: 700; }
+
+/* ---------- HERO (headline, subheadline, CTA) ---------- */
+/* Same hero photo behind a dark blue overlay as the other landing pages, so the white text stays readable */
+.section-hero {
+  background-color: var(--navy);
+  background-image: linear-gradient(rgba(12, 32, 72, 0.82), rgba(12, 32, 72, 0.82)), url('/resources/hero.webp');
+  background-size: cover;
+  background-position: center;
+  color: var(--text-light);
+  text-align: center;
+  padding: 40px var(--side-padding) 48px;
+}
+.hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+.hero-trust .stars { color: var(--google-star); letter-spacing: 1px; }
+.hero-inner { max-width: 1100px; margin: 0 auto; }
+.hero-h1 {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+/* Paragraph-length subheadline, so it's sized for reading rather than shouting */
+.hero-sub {
+  max-width: 760px;
+  margin: 24px auto 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
+  text-wrap: pretty;
+}
+.cta-main {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  margin: 28px auto 0;
+  padding: 20px 12px;
+  border-radius: 8px;
+  background: linear-gradient(var(--accent), var(--accent-dark));
+  color: var(--text-light);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 8px 18px rgba(28, 127, 176, 0.35);
+  touch-action: manipulation;
+  transition: transform 150ms var(--ease-out-quart), filter 150ms var(--ease-out-quart);
+}
+.cta-main:hover { filter: brightness(1.06); }
+.cta-main:active { transform: scale(0.98); }
+
+/* ---------- REVIEWS (same as the other landing pages) ---------- */
+.section {
+  width: 100%;
+  padding: var(--section-padding) var(--side-padding);
+}
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-title { font-size: 24px; font-weight: 700; margin-bottom: 6px; text-wrap: balance; }
+.section-subtext { color: var(--text-muted); font-size: 16px; margin-bottom: 24px; max-width: 60ch; }
+
+.reviews-grid { list-style: none; display: grid; gap: 28px; }
+.reviews-grid > li { display: flex; flex-direction: column; }
+.reviews-grid > li[hidden] { display: none; }
+/* Two reviews per row on phones and tablets (desktop rules further down switch to 3). */
+.reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.review-bubble {
+  flex: 1;
+  position: relative;
+  background: var(--bg);
+  border-radius: 24px;
+  padding: 22px 24px 20px;
+  margin-bottom: 18px;
+}
+.review-bubble::after {
+  content: '';
+  position: absolute;
+  left: 28px;
+  bottom: -12px;
+  border-width: 12px 12px 0 0;
+  border-style: solid;
+  border-color: var(--bg) transparent transparent transparent;
+}
+.review-bubble .stars { color: var(--google-star); font-size: 18px; letter-spacing: 2px; line-height: 1; margin-bottom: 8px; }
+.review-text {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #333;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.review-bubble.expanded .review-text { -webkit-line-clamp: unset; line-clamp: unset; display: block; }
+.review-more {
+  background: none; border: none; padding: 0; margin-top: 4px;
+  font-family: var(--font); font-size: 14px; color: var(--text-faint);
+  cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
+}
+.review-more[hidden] { display: none; }
+.review-author { display: flex; align-items: center; gap: 12px; }
+.review-author img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.review-initial {
+  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 18px; font-weight: 600;
+}
+.review-author-name { font-size: 15px; font-weight: 700; }
+.review-author-src { font-size: 13px; color: var(--text-faint); }
+.review-author-src .g { font-weight: 700; }
+.review-author-src .g b:nth-child(1), .review-author-src .g b:nth-child(4) { color: #4285F4; }
+.review-author-src .g b:nth-child(2), .review-author-src .g b:nth-child(6) { color: #EA4335; }
+.review-author-src .g b:nth-child(3) { color: #FBBC05; }
+.review-author-src .g b:nth-child(5) { color: #34A853; }
+.reviews-load { display: flex; justify-content: center; margin-top: 28px; }
+.reviews-load-btn[hidden] { display: none; }
+.btn-quote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 280px;
+  max-width: 100%;
+  padding: 17px 20px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(var(--accent), var(--accent-dark));
+  color: var(--text-light);
+  font-family: var(--font);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+  touch-action: manipulation;
+  transition: transform 150ms var(--ease-out-quart), filter 150ms var(--ease-out-quart);
+}
+.btn-quote:hover { filter: brightness(1.08); }
+.btn-quote:active { transform: scale(0.98); }
+
+/* ---------- QUIZ ---------- */
+.section-quiz {
+  background: var(--bg);
+  padding: 48px var(--side-padding) 56px;
+}
+.quiz-wrap { max-width: 560px; margin: 0 auto; }
+.quiz-intro { text-align: center; margin-bottom: 24px; }
+.quiz-intro h2 { font-size: 28px; font-weight: 800; line-height: 1.15; text-wrap: balance; }
+/* Old price slashed out in red, new price in brand blue */
+.price-was {
+  color: var(--text-faint);
+  font-weight: 600;
+  text-decoration-color: #d93025;
+  text-decoration-thickness: 3px;
+  white-space: nowrap;
+}
+.price-now { color: var(--accent-dark); white-space: nowrap; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.quiz-intro p { margin-top: 8px; font-size: 16px; line-height: 1.5; color: var(--text-muted); text-wrap: pretty; }
+
+.quiz-card {
+  background: var(--bg-light);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  padding: 22px 20px 24px;
+}
+
+.progress-label { font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; }
+.progress-track { height: 6px; border-radius: 999px; background: var(--bg-dark); overflow: hidden; }
+.progress-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+  transition: width 300ms var(--ease-out-quart);
+}
+
+@keyframes step-in {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: none; }
+}
+.step { margin-top: 22px; animation: step-in 300ms var(--ease-out-quart) both; }
+.step[hidden] { display: none; }
+.step-q {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+  scroll-margin-top: 24px;
+}
+.step-hint { margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--text-muted); text-wrap: pretty; }
+
+/* Answer cards: real radios underneath, so keyboard and screen readers work as normal */
+.opts { display: grid; gap: 10px; margin-top: 18px; }
+.opt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 13px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-light);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 150ms var(--ease-out-quart), background-color 150ms var(--ease-out-quart), transform 150ms var(--ease-out-quart);
+}
+.opt:hover { border-color: var(--accent); }
+.opt:active { transform: scale(0.99); }
+.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opt-dot {
+  width: 20px; height: 20px; min-width: 20px;
+  border-radius: 50%;
+  border: 2px solid #b5b5b5;
+  background: var(--bg-light);
+  transition: border-color 150ms var(--ease-out-quart), box-shadow 150ms var(--ease-out-quart);
+}
+.opt:has(input:checked) { border-color: var(--accent-dark); background: var(--accent-tint); }
+.opt:has(input:checked) .opt-dot { border-color: var(--accent-dark); box-shadow: inset 0 0 0 4px var(--bg-light); background: var(--accent-dark); }
+.opt:has(input:focus-visible) { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+.opt-text { display: flex; flex-direction: column; gap: 2px; }
+.opt-text b { font-size: 16px; font-weight: 600; }
+.opt-text small { font-size: 13px; line-height: 1.35; color: var(--text-muted); }
+
+.fields { display: grid; gap: 14px; margin-top: 18px; }
+.field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  font-family: var(--font);
+  font-size: 16px;
+  color: var(--text);
+  background: var(--bg-light);
+  border: 1.5px solid #c9c9c9;
+  border-radius: 10px;
+  transition: border-color 150ms var(--ease-out-quart), box-shadow 150ms var(--ease-out-quart);
+}
+.field input::placeholder { color: #9a9a9a; }
+.field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-tint2); }
+
+/* Make / model suggestions that drop down under the box as you type */
+.combo { position: relative; }
+.combo-list {
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(100% + 4px);
+  z-index: 20;
+  list-style: none;
+  max-height: 248px;
+  overflow-y: auto;
+  padding: 4px;
+  background: var(--bg-light);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+.combo-list[hidden] { display: none; }
+.combo-list li { padding: 11px 12px; border-radius: 6px; font-size: 16px; cursor: pointer; }
+.combo-list li:hover, .combo-list li[aria-selected="true"] { background: var(--accent-tint); }
+
+.step-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; }
+.btn-back {
+  background: none;
+  border: none;
+  padding: 12px 4px;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.btn-back:hover { color: var(--text); }
+.btn-next {
+  margin-left: auto;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(var(--accent), var(--accent-dark));
+  color: var(--text-light);
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(28, 127, 176, 0.3);
+  touch-action: manipulation;
+  transition: transform 150ms var(--ease-out-quart), filter 150ms var(--ease-out-quart), opacity 150ms var(--ease-out-quart);
+}
+.btn-next:hover { filter: brightness(1.05); }
+.btn-next:active { transform: scale(0.98); }
+.btn-next:disabled { opacity: 0.6; cursor: default; }
+.btn-submit { width: 100%; margin-left: 0; padding: 16px 20px; font-size: 18px; }
+.step-nav.last { flex-direction: column-reverse; align-items: stretch; gap: 6px; }
+.step-nav.last .btn-back { align-self: flex-start; }
+
+.form-trust { margin-top: 12px; font-size: 13px; color: var(--text-faint); text-align: center; }
+.form-error {
+  color: #B3402E;
+  background: #F6E4DF;
+  font-size: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+.quiz-result { text-align: center; padding: 8px 0 4px; }
+.quiz-result[hidden] { display: none; }
+.result-icon {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--accent-tint);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+}
+.result-icon svg { width: 26px; height: 26px; }
+.quiz-result h3 { font-size: 26px; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+.quiz-result p { font-size: 16px; line-height: 1.55; color: var(--text-muted); text-wrap: pretty; }
+.result-list {
+  list-style: none;
+  display: grid; gap: 10px;
+  margin: 20px auto 0;
+  max-width: 340px;
+  text-align: left;
+}
+.result-list li { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; }
+.result-list li::before {
+  content: '';
+  width: 20px; height: 20px; min-width: 20px; border-radius: 50%;
+  background: var(--accent-tint2);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M3 7.5L5.5 10L11 5' stroke='%2344B5EE' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size: 60%;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* ---------- FOOTER ---------- */
+.section-footer {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background-color: var(--text-muted); color: var(--text-light);
+  padding: var(--section-padding) var(--side-padding); gap: 14px; text-align: center;
+}
+.footer-phone { font-size: 14px; }
+.footer-copy { font-size: 12px; opacity: 0.8; }
+.footer-copy a { color: var(--text-light); }
+
+/* ---------- STICKY MOBILE CTA BAR: slides up once they start scrolling ---------- */
+.mobile-cta-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  display: flex;
+  padding: 12px var(--side-padding);
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  background: var(--bg-light);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+  z-index: 200;
+  transition: transform 250ms var(--ease-out-quart), visibility 0s;
+}
+/* Hidden bar is also taken out of tab order, after it has slid away */
+.mobile-cta-bar.is-hidden {
+  transform: translateY(110%);
+  visibility: hidden;
+  transition: transform 250ms var(--ease-out-quart), visibility 0s linear 250ms;
+}
+.mobile-cta-bar a {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center;
+  padding: 14px 12px;
+  border-radius: 8px;
+  background: linear-gradient(var(--accent), var(--accent-dark));
+  color: var(--text-light);
+  font-size: 16px; font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (min-width: 480px) {
+  .fields.two-col { grid-template-columns: 1fr 1fr; }
+  .fields.two-col .span-2 { grid-column: 1 / -1; }
+}
+@media (min-width: 700px) {
+  .reviews-grid { grid-template-columns: repeat(3, 1fr); }
+}
+/* Compact review bubbles on phones */
+@media (max-width: 699px) {
+  .reviews-grid { gap: 20px 12px; }
+  .review-bubble { padding: 14px 14px 12px; border-radius: 18px; margin-bottom: 14px; }
+  .review-bubble::after { left: 18px; }
+  .review-bubble .stars { font-size: 14px; letter-spacing: 1px; margin-bottom: 6px; }
+  .review-text { font-size: 13px; line-height: 1.5; -webkit-line-clamp: 6; line-clamp: 6; }
+  .review-more { font-size: 12px; }
+  .review-author { gap: 8px; }
+  .review-author img, .review-initial { width: 32px; height: 32px; font-size: 15px; }
+  .review-author-name { font-size: 13px; line-height: 1.25; }
+  .review-author-src { font-size: 12px; }
+}
+@media (min-width: 768px) {
+  .section-quiz { padding-top: 64px; padding-bottom: 72px; }
+  .quiz-intro h2 { font-size: 36px; }
+  .quiz-card { padding: 28px 32px 30px; }
+  :root { --side-padding: 32px; }
+  .attention-bar { padding-top: 10px; padding-bottom: 10px; font-size: 14px; }
+  .section-hero { padding-top: 72px; padding-bottom: 80px; }
+  .hero-h1 { font-size: 60px; line-height: 1.15; }
+  .hero-sub { margin-top: 32px; font-size: 22px; line-height: 1.55; }
+  .cta-main { margin-top: 36px; font-size: 24px; padding: 22px 12px; }
+}
+@media (min-width: 900px) {
+  :root { --side-padding: 48px; }
+  .mobile-cta-bar { display: none; }
+  body { padding-bottom: 0; }
+}
+@media (min-width: 1200px) {
+  :root { --side-padding: 64px; }
+}
+    </style>
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQ2KM3ZD"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <p class="attention-bar"><strong>Attention:</strong> Car Owners in East Phoenix Valley</p>
+
+    <main id="main">
+      <section class="section-hero">
+        <div class="hero-inner">
+          <p class="hero-trust">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <span>5.0 on Google (44 reviews)</span>
+          </p>
+          <h1 class="hero-h1">Ceramic Coating Test Spot + Wash 90% Off</h1>
+          <p class="hero-sub">Dirt hides damage most quotes miss, so we wash, clay, and add a <span style="white-space: nowrap">3-month</span> sealant. Then we perfect a test spot so you see results first. $19.99, credited toward your coating.</p>
+          <a href="#quiz" class="cta-main" id="mainCta" data-cta="main">Get My Test Spot</a>
+        </div>
+      </section>
+
+      <!-- REVIEWS (same as the other landing pages) -->
+      <section class="section" id="reviews" aria-labelledby="reviews-title">
+        <div class="section-inner">
+          <h2 class="section-title" id="reviews-title">Rated 5.0 from 44 Google reviews</h2>
+          <p class="section-subtext">Real reviews from drivers across the East Valley.</p>
+          <ul class="reviews-grid">
+            <li>
+              <div class="review-bubble">
+                <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+                <p class="review-text">I got a ceramic coating and he was on time and professional highly recommend!</p>
+                <button type="button" class="review-more" hidden>Read more</button>
+              </div>
+              <div class="review-author">
+                <img src="/resources/cynthia.png" alt="" width="40" height="40" loading="lazy">
+                <div>
+                  <p class="review-author-name">Cynthia Ouyang</p>
+                  <p class="review-author-src">on <span class="g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span></p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="review-bubble">
+                <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+                <p class="review-text">Jordan came by and did a two-step paint correction on my vehicle. Very professional and nice came right on time. And it was a very easy process to book an appointment</p>
+                <button type="button" class="review-more" hidden>Read more</button>
+              </div>
+              <div class="review-author">
+                <img src="/resources/shane.png" alt="" width="40" height="40" loading="lazy">
+                <div>
+                  <p class="review-author-name">Shane Wilsey</p>
+                  <p class="review-author-src">on <span class="g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span></p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="review-bubble">
+                <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+                <p class="review-text">I had an outstanding experience with Clean Shine mobile detailing! My car looks better than it has in years. He did a complete exterior detail, including a thorough wash, wax, tire shine. Every inch of the vehicle was spotless, and the paint had an incredible shine. I would highly recommend Jordan If you’re looking for professional auto detailer with a reliable mobile service. He arrived on time and treated my vehicle like it was his own.</p>
+                <button type="button" class="review-more" hidden>Read more</button>
+              </div>
+              <div class="review-author">
+                <img src="/resources/erin.png" alt="" width="40" height="40" loading="lazy">
+                <div>
+                  <p class="review-author-name">Erin Paiso</p>
+                  <p class="review-author-src">on <span class="g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span></p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="review-bubble">
+                <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+                <p class="review-text">Jordan did an incredible job detailing our car. He was extremely thorough, detail oriented, and clearly takes a lot of pride in his work. Every inch of the car looked spotless inside and out and he did not miss a single thing. He was also professional, punctual, and easy to work with which made the whole experience seamless. You can tell he genuinely cares about delivering high quality results. Highly recommend Jordan if you are looking for someone who truly goes above and beyond.</p>
+                <button type="button" class="review-more" hidden>Read more</button>
+              </div>
+              <div class="review-author">
+                <img src="/resources/jenay-ryan.png" alt="" width="40" height="40" loading="lazy">
+                <div>
+                  <p class="review-author-name">J'enay &amp; Ryan Buell</p>
+                  <p class="review-author-src">on <span class="g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span></p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="review-bubble">
+                <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+                <p class="review-text">Jordan spent hours cleaning every millimeter of our Lexus. It was the most precise detailing I’ve ever had. When he finished, it looked so nice I thought it was someone else’s car. Additionally, Jordan is both polite and careful. I won’t hesitate to use him again.</p>
+                <button type="button" class="review-more" hidden>Read more</button>
+              </div>
+              <div class="review-author">
+                <img src="/resources/paul-profile.png" alt="" width="40" height="40" loading="lazy">
+                <div>
+                  <p class="review-author-name">Paul B</p>
+                  <p class="review-author-src">on <span class="g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span></p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="review-bubble">
+                <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+                <p class="review-text">Jordan did a fantastic job!! This young man has incredible work ethic, and takes pride in his job and it shows. I couldn’t be happier with the outcome of my car, it now looks as good as it did when I took it home from the dealership!! Great work Jordan!</p>
+                <button type="button" class="review-more" hidden>Read more</button>
+              </div>
+              <div class="review-author">
+                <img src="/resources/jessica-profile.png" alt="" width="40" height="40" loading="lazy">
+                <div>
+                  <p class="review-author-name">Jessica Carney</p>
+                  <p class="review-author-src">on <span class="g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span></p>
+                </div>
+              </div>
+            </li>
+            <li class="review-extra" hidden>
+              <div class="review-bubble">
+                <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+                <p class="review-text">Thank you Jordan for all your hard work. Jordan is a very detailed oriented and meticulous worker. He focused on all the little details and the car looks amazing. I got this as a gift for my daughter and when she gets back from the great North(Minnesota) I know she is going to be ecstatic! Great work and I appreciate your hard work. Worth every penny.</p>
+                <button type="button" class="review-more" hidden>Read more</button>
+              </div>
+              <div class="review-author">
+                <span class="review-initial" style="background: #1A73E8" aria-hidden="true">M</span>
+                <div>
+                  <p class="review-author-name">Miguel Montero</p>
+                  <p class="review-author-src">on <span class="g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span></p>
+                </div>
+              </div>
+            </li>
+            <li class="review-extra" hidden>
+              <div class="review-bubble">
+                <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+                <p class="review-text">Jordan did an amazing job on my truck today he took his time and made sure no detail was missed and my truck was filthy… I would highly recommend this young man to anyone looking for a honest hard working individual that is willing to go the extra mile to make sure things are done properly. He was also very patient and easy to work with.</p>
+                <button type="button" class="review-more" hidden>Read more</button>
+              </div>
+              <div class="review-author">
+                <span class="review-initial" style="background: #188038" aria-hidden="true">R</span>
+                <div>
+                  <p class="review-author-name">Ryan Cason</p>
+                  <p class="review-author-src">on <span class="g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span></p>
+                </div>
+              </div>
+            </li>
+            <li class="review-extra" hidden>
+              <div class="review-bubble">
+                <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+                <p class="review-text">Jordan with Clean Shine Mobile Detailing did an outstanding job on my Tundra. He was punctual, professional, and paid attention to every detail. The truck looks absolutely spotless inside and out, honestly better than I expected.</p>
+                <button type="button" class="review-more" hidden>Read more</button>
+              </div>
+              <div class="review-author">
+                <span class="review-initial" style="background: #A142F4" aria-hidden="true">R</span>
+                <div>
+                  <p class="review-author-name">Ryan Wilson</p>
+                  <p class="review-author-src">on <span class="g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span></p>
+                </div>
+              </div>
+            </li>
+            <li class="review-extra" hidden>
+              <div class="review-bubble">
+                <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+                <p class="review-text">Jordan did a wonderful job detailing my car! He is so conscientious, friendly and efficient! You can tell he loves doing it. My car looks like brand new now! Definitely recommend!</p>
+                <button type="button" class="review-more" hidden>Read more</button>
+              </div>
+              <div class="review-author">
+                <img src="/resources/connie.png" alt="" width="40" height="40" loading="lazy">
+                <div>
+                  <p class="review-author-name">Connie Woods</p>
+                  <p class="review-author-src">on <span class="g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span></p>
+                </div>
+              </div>
+            </li>
+            <li class="review-extra" hidden>
+              <div class="review-bubble">
+                <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+                <p class="review-text">I’m more than happy with the service. Interior detail looked great, and I was given tons of information about proper cleaning products and potential exterior services.</p>
+                <button type="button" class="review-more" hidden>Read more</button>
+              </div>
+              <div class="review-author">
+                <img src="/resources/zach.png" alt="" width="40" height="40" loading="lazy">
+                <div>
+                  <p class="review-author-name">Zach G</p>
+                  <p class="review-author-src">on <span class="g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span></p>
+                </div>
+              </div>
+            </li>
+            <li class="review-extra" hidden>
+              <div class="review-bubble">
+                <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+                <p class="review-text">Jordan knows his stuff. Takes pride in his work and it shows up on the final product for sure. I've got a detail guy now.</p>
+                <button type="button" class="review-more" hidden>Read more</button>
+              </div>
+              <div class="review-author">
+                <img src="/resources/steve.png" alt="" width="40" height="40" loading="lazy">
+                <div>
+                  <p class="review-author-name">Steve C.</p>
+                  <p class="review-author-src">on <span class="g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span></p>
+                </div>
+              </div>
+            </li>
+            <li class="review-extra" hidden>
+              <div class="review-bubble">
+                <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+                <p class="review-text">Jordan did a great job and was very friendly! The truck was full of dogs’ hair and he cleaned all of it. Will definitely use again!</p>
+                <button type="button" class="review-more" hidden>Read more</button>
+              </div>
+              <div class="review-author">
+                <img src="/resources/ninel.png" alt="" width="40" height="40" loading="lazy">
+                <div>
+                  <p class="review-author-name">Ninel Kelly</p>
+                  <p class="review-author-src">on <span class="g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span></p>
+                </div>
+              </div>
+            </li>
+            <li class="review-extra" hidden>
+              <div class="review-bubble">
+                <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+                <p class="review-text">Jordan did a wonderful job detailing my car. He took his time and cleaned every inch. It was a pleasure having Jordan take care of my car. I highly recommend him.</p>
+                <button type="button" class="review-more" hidden>Read more</button>
+              </div>
+              <div class="review-author">
+                <img src="/resources/nancy.png" alt="" width="40" height="40" loading="lazy">
+                <div>
+                  <p class="review-author-name">Nancy Sines</p>
+                  <p class="review-author-src">on <span class="g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span></p>
+                </div>
+              </div>
+            </li>
+            <li class="review-extra" hidden>
+              <div class="review-bubble">
+                <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+                <p class="review-text">Jordan did an interior detail on my 2011 Jetta. Left it looking brand new. He’s passionate about what he does and is very knowledgeable. Definitely recommend him!!</p>
+                <button type="button" class="review-more" hidden>Read more</button>
+              </div>
+              <div class="review-author">
+                <span class="review-initial" style="background: #E8710A" aria-hidden="true">R</span>
+                <div>
+                  <p class="review-author-name">Ricardo Gerena</p>
+                  <p class="review-author-src">on <span class="g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span></p>
+                </div>
+              </div>
+            </li>
+            <li class="review-extra" hidden>
+              <div class="review-bubble">
+                <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+                <p class="review-text">Jordan came through for me last minute on a Saturday morning and did a fantastic job. Will be using their services again in the future. Support your local businesses!</p>
+                <button type="button" class="review-more" hidden>Read more</button>
+              </div>
+              <div class="review-author">
+                <img src="/resources/sam-profile.png" alt="" width="40" height="40" loading="lazy">
+                <div>
+                  <p class="review-author-name">Sam Groove</p>
+                  <p class="review-author-src">on <span class="g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span></p>
+                </div>
+              </div>
+            </li>
+            <li class="review-extra" hidden>
+              <div class="review-bubble">
+                <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+                <p class="review-text">Great guy arrived on time and made my car look absolutely amazing</p>
+                <button type="button" class="review-more" hidden>Read more</button>
+              </div>
+              <div class="review-author">
+                <span class="review-initial" style="background: #7B61FF" aria-hidden="true">Z</span>
+                <div>
+                  <p class="review-author-name">Zander Schumacher</p>
+                  <p class="review-author-src">on <span class="g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span></p>
+                </div>
+              </div>
+            </li>
+            <li class="review-extra" hidden>
+              <div class="review-bubble">
+                <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+                <p class="review-text">The stains from spilled drinks and hard to reach spots were all taken care of and I can tell Jordan takes pride in his work.</p>
+                <button type="button" class="review-more" hidden>Read more</button>
+              </div>
+              <div class="review-author">
+                <img src="/resources/sebastian.png" alt="" width="40" height="40" loading="lazy">
+                <div>
+                  <p class="review-author-name">Sebastian Acu&#241;a Quintanilla</p>
+                  <p class="review-author-src">on <span class="g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span></p>
+                </div>
+              </div>
+            </li>
+          </ul>
+          <div class="reviews-load"><button type="button" class="btn-quote reviews-load-btn" id="reviewsLoadMore">Load more reviews</button></div>
+        </div>
+      </section>
+
+      <!-- QUIZ: qualifies leads for the $19.99 inspection -->
+      <section class="section-quiz" id="quiz" aria-labelledby="quiz-title">
+        <div class="quiz-wrap">
+          <div class="quiz-intro">
+            <h2 id="quiz-title">Get your <s class="price-was"><span class="visually-hidden">regular price </span>$199.99</s> <span class="price-now"><span class="visually-hidden">now </span>$19.99</span> test spot</h2>
+            <p>Full mobile wash, clay, seal and paint inspection. Answer 6 quick questions to claim it.</p>
+          </div>
+
+          <div class="quiz-card">
+            <div class="quiz-progress" id="quizProgress">
+              <p class="progress-label" id="progressLabel" aria-live="polite">Question 1 of 6</p>
+              <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+            </div>
+
+            <form action="https://formspree.io/f/mnnwgyag" method="POST" id="quizForm" novalidate>
+              <input type="hidden" name="page" value="landing/ceramic-coating-inspection">
+              <input type="hidden" name="offer" value="$19.99 wash, clay, seal + inspection">
+
+              <!-- 1. VEHICLE -->
+              <div class="step" role="group" aria-labelledby="q1">
+                <h3 class="step-q" id="q1" tabindex="-1">What do you drive?</h3>
+                <p class="step-hint">Tells us your paint type so we can quote it right.</p>
+                <div class="fields two-col">
+                  <div class="field span-2">
+                    <label for="vehicleYear">Year</label>
+                    <input type="text" id="vehicleYear" name="vehicle_year" placeholder="2023" inputmode="numeric" maxlength="4" pattern="(19|20)\d{2}" title="Enter the 4-digit year, like 2018" autocomplete="off" required>
+                  </div>
+                  <div class="field combo">
+                    <label for="vehicleMake">Make</label>
+                    <input type="text" id="vehicleMake" name="vehicle_make" placeholder="Honda" autocomplete="off" autocapitalize="words" spellcheck="false" required
+                           role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="makeList">
+                    <ul class="combo-list" id="makeList" role="listbox" aria-label="Makes" hidden></ul>
+                  </div>
+                  <div class="field combo">
+                    <label for="vehicleModel">Model</label>
+                    <input type="text" id="vehicleModel" name="vehicle_model" placeholder="Accord" autocomplete="off" autocapitalize="words" spellcheck="false" required
+                           role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="modelList">
+                    <ul class="combo-list" id="modelList" role="listbox" aria-label="Models" hidden></ul>
+                  </div>
+                </div>
+                <div class="step-nav">
+                  <button type="button" class="btn-next" data-next>Next</button>
+                </div>
+              </div>
+
+              <!-- 2. PAINT CONDITION -->
+              <div class="step" role="group" aria-labelledby="q2" hidden>
+                <h3 class="step-q" id="q2" tabindex="-1">How does your paint look right now?</h3>
+                <p class="step-hint">Look at it in direct sun if you can.</p>
+                <div class="opts" role="radiogroup" aria-labelledby="q2">
+                  <label class="opt"><input type="radio" name="paint_condition" value="Like new" required><span class="opt-dot" aria-hidden="true"></span><span class="opt-text"><b>Like new</b><small>Glossy, no marks you can see</small></span></label>
+                  <label class="opt"><input type="radio" name="paint_condition" value="Light swirls"><span class="opt-dot" aria-hidden="true"></span><span class="opt-text"><b>Light swirls</b><small>Fine circular marks that show in the sun</small></span></label>
+                  <label class="opt"><input type="radio" name="paint_condition" value="Scratches and dull"><span class="opt-dot" aria-hidden="true"></span><span class="opt-text"><b>Scratches and dull</b><small>Visible scratches, lost its shine</small></span></label>
+                  <label class="opt"><input type="radio" name="paint_condition" value="Faded or oxidized"><span class="opt-dot" aria-hidden="true"></span><span class="opt-text"><b>Faded or oxidized</b><small>Chalky, faded or peeling patches</small></span></label>
+                </div>
+                <div class="step-nav">
+                  <button type="button" class="btn-back" data-back>Back</button>
+                  <button type="button" class="btn-next" data-next>Next</button>
+                </div>
+              </div>
+
+              <!-- 3. TIMELINE -->
+              <div class="step" role="group" aria-labelledby="q3" hidden>
+                <h3 class="step-q" id="q3" tabindex="-1">When do you want it done?</h3>
+                <div class="opts" role="radiogroup" aria-labelledby="q3">
+                  <label class="opt"><input type="radio" name="timeline" value="Within 2 weeks" required><span class="opt-dot" aria-hidden="true"></span><span class="opt-text"><b>Within 2 weeks</b></span></label>
+                  <label class="opt"><input type="radio" name="timeline" value="This month"><span class="opt-dot" aria-hidden="true"></span><span class="opt-text"><b>This month</b></span></label>
+                  <label class="opt"><input type="radio" name="timeline" value="1-3 months"><span class="opt-dot" aria-hidden="true"></span><span class="opt-text"><b>1-3 months</b></span></label>
+                  <label class="opt"><input type="radio" name="timeline" value="Just researching"><span class="opt-dot" aria-hidden="true"></span><span class="opt-text"><b>Just researching</b></span></label>
+                </div>
+                <div class="step-nav">
+                  <button type="button" class="btn-back" data-back>Back</button>
+                  <button type="button" class="btn-next" data-next>Next</button>
+                </div>
+              </div>
+
+              <!-- 4. BUDGET -->
+              <div class="step" role="group" aria-labelledby="q4" hidden>
+                <h3 class="step-q" id="q4" tabindex="-1">What's your budget for a ceramic coating?</h3>
+                <p class="step-hint">Coatings start at $500 for 1 year and $1,200 for 8 years.</p>
+                <div class="opts" role="radiogroup" aria-labelledby="q4">
+                  <label class="opt"><input type="radio" name="budget" value="Under $500" required><span class="opt-dot" aria-hidden="true"></span><span class="opt-text"><b>Under $500</b></span></label>
+                  <label class="opt"><input type="radio" name="budget" value="$500-$1,200"><span class="opt-dot" aria-hidden="true"></span><span class="opt-text"><b>$500-$1,200</b></span></label>
+                  <label class="opt"><input type="radio" name="budget" value="$1,200-$2,000"><span class="opt-dot" aria-hidden="true"></span><span class="opt-text"><b>$1,200-$2,000</b></span></label>
+                  <label class="opt"><input type="radio" name="budget" value="$2,000+"><span class="opt-dot" aria-hidden="true"></span><span class="opt-text"><b>$2,000+</b></span></label>
+                </div>
+                <div class="step-nav">
+                  <button type="button" class="btn-back" data-back>Back</button>
+                  <button type="button" class="btn-next" data-next>Next</button>
+                </div>
+              </div>
+
+              <!-- 5. SHADE -->
+              <div class="step" role="group" aria-labelledby="q5" hidden>
+                <h3 class="step-q" id="q5" tabindex="-1">Do you have a garage or covered parking?</h3>
+                <p class="step-hint">A coating needs shade to go on right and time to cure. In the Arizona sun, that's a must.</p>
+                <div class="opts" role="radiogroup" aria-labelledby="q5">
+                  <label class="opt"><input type="radio" name="shade" value="Garage" required><span class="opt-dot" aria-hidden="true"></span><span class="opt-text"><b>Yes, a garage</b></span></label>
+                  <label class="opt"><input type="radio" name="shade" value="Covered parking or carport"><span class="opt-dot" aria-hidden="true"></span><span class="opt-text"><b>Yes, covered parking or a carport</b></span></label>
+                  <label class="opt"><input type="radio" name="shade" value="No shade"><span class="opt-dot" aria-hidden="true"></span><span class="opt-text"><b>No, it's parked in the open</b></span></label>
+                </div>
+                <div class="step-nav">
+                  <button type="button" class="btn-back" data-back>Back</button>
+                  <button type="button" class="btn-next" data-next>Next</button>
+                </div>
+              </div>
+
+              <!-- 6. CONTACT + ZIP: all on one step so the browser's autofill fills name, phone and zip in one tap -->
+              <div class="step" role="group" aria-labelledby="q6" hidden>
+                <h3 class="step-q" id="q6" tabindex="-1">Last step. Where can we reach you?</h3>
+                <p class="step-hint">We come to you, so your zip code tells us you're in our area.</p>
+                <div class="fields">
+                  <div class="field">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Jake Thomson" autocomplete="name" autocapitalize="words" required>
+                  </div>
+                  <div class="field">
+                    <label for="phone">Phone number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="(480) 555-0192" autocomplete="tel" inputmode="tel" required>
+                  </div>
+                  <div class="field">
+                    <label for="zip">Zip code</label>
+                    <input type="text" id="zip" name="zip" placeholder="85286" inputmode="numeric" autocomplete="postal-code" pattern="\d{5}" maxlength="5" title="Enter your 5-digit zip code" required>
+                  </div>
+                </div>
+                <div class="step-nav last">
+                  <button type="submit" class="btn-next btn-submit">Get My Test Spot</button>
+                  <button type="button" class="btn-back" data-back>Back</button>
+                </div>
+                <p class="form-error" id="formError" role="alert" hidden>Something went wrong. Please try again or call us at (480) 799-7248.</p>
+                <p class="form-trust">No spam. We only use this to set up your inspection.</p>
+              </div>
+            </form>
+
+            <!-- RESULT: QUALIFIED -->
+            <div class="quiz-result" id="resultYes" tabindex="-1" hidden>
+              <div class="result-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#44B5EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <h3>You qualify<span data-first-name></span>!</h3>
+              <p>Your $19.99 inspection is reserved. We'll call you from (480) 799-7248 soon to set up a time.</p>
+              <ul class="result-list">
+                <li>Full hand wash</li>
+                <li>Clay bar decontamination</li>
+                <li>Paint sealant</li>
+                <li>Test polish spot</li>
+                <li>Paint inspection and coating plan</li>
+              </ul>
+            </div>
+
+            <!-- RESULT: NOT QUALIFIED -->
+            <div class="quiz-result" id="resultNo" tabindex="-1" hidden>
+              <div class="result-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#44B5EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5"/><circle cx="12" cy="16.5" r="0.6" fill="#44B5EE"/><circle cx="12" cy="12" r="9"/></svg>
+              </div>
+              <h3>Thanks<span data-first-name></span>!</h3>
+              <p>Based on your answers, the $19.99 inspection isn't the right fit right now. We'll reach out if that changes. Questions? Call us at (480) 799-7248.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="section-footer">
+      <p class="footer-phone">(480) 799-7248 · East Valley, AZ</p>
+      <p class="footer-copy">© 2026 Clean Shine Detailing. All rights reserved · <a href="/privacy-policy">Privacy Policy</a></p>
+    </footer>
+
+    <!-- STICKY MOBILE CTA BAR -->
+    <div class="mobile-cta-bar is-hidden" role="region" aria-label="Quick actions">
+      <a href="#quiz" data-cta="mobile-bar">Get My Test Spot</a>
+    </div>
+
+    <script>
+      // Sticky CTA bar on phones: slides up as soon as they start scrolling,
+      // and slides away while the quiz is on screen so it never covers the fields.
+      (function () {
+        const bar = document.querySelector('.mobile-cta-bar');
+        const quiz = document.getElementById('quiz');
+        if (!bar) return;
+        function update() {
+          const box = quiz ? quiz.getBoundingClientRect() : null;
+          const quizOnScreen = box && box.top < window.innerHeight && box.bottom > 0;
+          bar.classList.toggle('is-hidden', window.scrollY < 40 || quizOnScreen);
+        }
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+      })();
+
+      // Reviews: "Read more" only on reviews that are cut off, and "Load more" reveals the rest.
+      (function () {
+        function checkClamp(bubble) {
+          const text = bubble.querySelector('.review-text');
+          const more = bubble.querySelector('.review-more');
+          if (!bubble.classList.contains('expanded')) {
+            more.hidden = text.scrollHeight <= text.clientHeight + 1;
+          }
+        }
+        document.querySelectorAll('.review-bubble').forEach(function (bubble) {
+          const more = bubble.querySelector('.review-more');
+          more.addEventListener('click', function () {
+            const expanded = bubble.classList.toggle('expanded');
+            more.textContent = expanded ? 'Read less' : 'Read more';
+          });
+          checkClamp(bubble);
+        });
+        window.addEventListener('resize', function () {
+          document.querySelectorAll('.reviews-grid > li:not([hidden]) .review-bubble').forEach(checkClamp);
+        });
+        const loadBtn = document.getElementById('reviewsLoadMore');
+        const extras = document.querySelectorAll('.review-extra');
+        if (!extras.length) { loadBtn.hidden = true; return; }
+        loadBtn.addEventListener('click', function () {
+          extras.forEach(function (li) {
+            li.hidden = false;
+            checkClamp(li.querySelector('.review-bubble'));
+          });
+          loadBtn.hidden = true;
+        });
+      })();
+
+      // ---------- Vehicle list for the make / model suggestions ----------
+      // Built from NHTSA's vehicle database by tools/build_vehicles.py into /resources/vehicles.json.
+      // Each model: [name, [first year, last year], ...more ranges if it skipped years].
+      // Loads after the page so it never slows the video down. If it fails, people can still type anything.
+      let VEHICLES = {};
+      window.addEventListener('load', function () {
+        fetch('/resources/vehicles.json')
+          .then((response) => (response.ok ? response.json() : {}))
+          .then((data) => { VEHICLES = data; })
+          .catch(() => {});
+      });
+
+      // Nicknames people type for a make
+      const MAKE_ALIASES = {
+        chevy: 'Chevrolet', vw: 'Volkswagen', mercedes: 'Mercedes-Benz', benz: 'Mercedes-Benz',
+        merc: 'Mercedes-Benz', mb: 'Mercedes-Benz', caddy: 'Cadillac', rangerover: 'Land Rover',
+        alfa: 'Alfa Romeo', rollsroyce: 'Rolls-Royce', rolls: 'Rolls-Royce', lambo: 'Lamborghini',
+      };
+
+      // ---------- Matching and autocorrect ----------
+      // "crv", "CR V" and "cr-v" all count as CR-V.
+      function norm(s) { return String(s).toLowerCase().replace(/[^a-z0-9]/g, ''); }
+
+      // Number of typos between two words. Two swapped letters ("pilto") count as one typo.
+      function editDistance(a, b) {
+        const d = Array.from({ length: a.length + 1 }, (_, i) => [i].concat(Array(b.length).fill(0)));
+        for (let j = 1; j <= b.length; j++) d[0][j] = j;
+        for (let i = 1; i <= a.length; i++) {
+          for (let j = 1; j <= b.length; j++) {
+            d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+            if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+          }
+        }
+        return d[a.length][b.length];
+      }
+
+      // How many typos to forgive: 1 for short words, 2 for longer ones
+      function typoLimit(len) { return len > 5 ? 2 : 1; }
+
+      // People type the badge with the engine number ("RX350", "C300", "GLE 350") but the list has
+      // "RX" and "C-Class". Returns the letters part, or null if there's no engine number.
+      function badgeBase(q) {
+        const m = q.match(/^([a-z]+)\d+[a-z]?$/);
+        return m ? m[1] : null;
+      }
+      function badgeMatches(q, options) {
+        const base = badgeBase(q);
+        if (!base) return [];
+        return options.filter((o) => norm(o) === base || norm(o) === base + 'class');
+      }
+
+      // Suggestions while typing: exact, then starts-with, then contains, then close typos.
+      function suggest(query, options) {
+        const q = norm(query);
+        if (!q) return options.slice();
+        const scored = [];
+        options.forEach(function (name) {
+          const n = norm(name);
+          let score = null;
+          if (n === q) score = 0;
+          else if (n.startsWith(q)) score = 1;
+          else if (n.includes(q)) score = 2;
+          else if (q.length >= 3) {
+            const d = Math.min(
+              editDistance(q, n.slice(0, q.length - 1)),
+              editDistance(q, n.slice(0, q.length)),
+              editDistance(q, n.slice(0, q.length + 1))
+            );
+            if (d <= typoLimit(q.length)) score = 3 + d;
+          }
+          if (score !== null) scored.push([score, name]);
+        });
+        const ranked = scored.sort((a, b) => a[0] - b[0] || a[1].localeCompare(b[1])).map((s) => s[1]);
+        const badge = badgeMatches(q, options);
+        return badge.concat(ranked.filter((name) => !badge.includes(name))).slice(0, 8);
+      }
+
+      // Autocorrect on leaving the box: fix it only when one name is clearly what they meant.
+      function bestMatch(value, options) {
+        const q = norm(value);
+        if (!q) return null;
+        const exact = options.find((o) => norm(o) === q);
+        if (exact) return exact;
+        const badge = badgeMatches(q, options);
+        if (badge.length === 1) return badge[0];
+        if (q.length < 3) return null;
+        let best = null;
+        let bestDistance = Infinity;
+        let tie = false;
+        options.forEach(function (o) {
+          const d = editDistance(q, norm(o));
+          if (d < bestDistance) { best = o; bestDistance = d; tie = false; }
+          else if (d === bestDistance) tie = true;
+        });
+        return bestDistance <= typoLimit(q.length) && !tie ? best : null;
+      }
+
+      const yearInput = document.getElementById('vehicleYear');
+      const makeInput = document.getElementById('vehicleMake');
+      const modelInput = document.getElementById('vehicleModel');
+
+      function makeOptions() { return Object.keys(VEHICLES); }
+      function makeAlias(value) { return MAKE_ALIASES[norm(value)] || null; }
+
+      // Models for the make they typed. Suggestions only show models sold in that year;
+      // autocorrect checks every year in case the list is off by one.
+      function modelOptions(allYears) {
+        const make = makeAlias(makeInput.value) || bestMatch(makeInput.value, makeOptions());
+        const models = make ? VEHICLES[make] : [];
+        const year = parseInt(yearInput.value, 10);
+        if (allYears || !(year >= 1900)) return models.map((m) => m[0]);
+        const inYear = models.filter((m) => m.slice(1).some(([from, to]) => year >= from && year <= to));
+        return (inYear.length ? inYear : models).map((m) => m[0]);
+      }
+
+      // getAlias (optional) turns a nickname into a real name, e.g. "chevy" -> "Chevrolet"
+      function setupCombo(input, list, getOptions, getAlias) {
+        const alias = getAlias || (() => null);
+        let items = [];
+        let active = -1;
+
+        function close() {
+          list.hidden = true;
+          input.setAttribute('aria-expanded', 'false');
+          input.removeAttribute('aria-activedescendant');
+          active = -1;
+        }
+        function choose(name) {
+          input.value = name;
+          close();
+        }
+        function render() {
+          items = suggest(input.value, getOptions(false));
+          const nickname = alias(input.value);
+          if (nickname) items = [nickname].concat(items.filter((name) => name !== nickname));
+          active = -1;
+          list.innerHTML = '';
+          items.forEach(function (name, i) {
+            const li = document.createElement('li');
+            li.id = list.id + '-' + i;
+            li.setAttribute('role', 'option');
+            li.setAttribute('aria-selected', 'false');
+            li.textContent = name;
+            // Keep focus in the box on tap, then pick on click (so scrolling the list doesn't pick)
+            li.addEventListener('mousedown', (e) => e.preventDefault());
+            li.addEventListener('click', () => choose(name));
+            list.appendChild(li);
+          });
+          // No point showing a list that only repeats what's already typed
+          const onlyRepeats = items.length === 1 && norm(items[0]) === norm(input.value);
+          if (!items.length || onlyRepeats || document.activeElement !== input) { close(); return; }
+          list.hidden = false;
+          input.setAttribute('aria-expanded', 'true');
+        }
+        function highlight(i) {
+          const lis = list.children;
+          if (lis[active]) lis[active].setAttribute('aria-selected', 'false');
+          active = i;
+          if (lis[active]) {
+            lis[active].setAttribute('aria-selected', 'true');
+            input.setAttribute('aria-activedescendant', lis[active].id);
+            lis[active].scrollIntoView({ block: 'nearest' });
+          }
+        }
+
+        input.addEventListener('input', render);
+        input.addEventListener('focus', render);
+        input.addEventListener('keydown', function (e) {
+          if (list.hidden) return;
+          if (e.key === 'ArrowDown') { e.preventDefault(); highlight(Math.min(active + 1, items.length - 1)); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); highlight(Math.max(active - 1, 0)); }
+          else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); choose(items[active]); }
+          else if (e.key === 'Escape') { close(); }
+        });
+        input.addEventListener('blur', function () {
+          close();
+          const fixed = alias(input.value) || bestMatch(input.value, getOptions(true));
+          if (fixed) input.value = fixed;
+        });
+      }
+
+      setupCombo(makeInput, document.getElementById('makeList'), makeOptions, makeAlias);
+      setupCombo(modelInput, document.getElementById('modelList'), modelOptions);
+
+      // ---------- Who qualifies ----------
+      // Any of these answers means the lead doesn't get the $19.99 offer.
+      const NOT_QUALIFIED = {
+        timeline: ['Just researching'],
+        budget: ['Under $500'],
+        shade: ['No shade'],
+      };
+      // Service area: Phoenix metro zips (850xx, 852xx, 853xx) plus Queen Creek and San Tan Valley.
+      // Loose on purpose, since every lead still gets a call before booking.
+      const AREA_ZIP_PREFIXES = ['850', '852', '853'];
+      const AREA_EXTRA_ZIPS = ['85140', '85142', '85143'];
+      function inServiceArea(zip) {
+        return AREA_ZIP_PREFIXES.some((p) => zip.startsWith(p)) || AREA_EXTRA_ZIPS.includes(zip);
+      }
+
+      // ---------- Quiz steps ----------
+      const quizForm = document.getElementById('quizForm');
+      const steps = Array.from(quizForm.querySelectorAll('.step'));
+      const progressLabel = document.getElementById('progressLabel');
+      const progressFill = document.getElementById('progressFill');
+      const formError = document.getElementById('formError');
+      let current = 0;
+
+      // Carry ad tracking params into the lead, same as the other landing pages.
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        ['gclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_keyword', 'utm_content'].forEach(function (param) {
+          const value = params.get(param);
+          if (value) {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = param;
+            input.value = value;
+            quizForm.appendChild(input);
+          }
+        });
+      })();
+
+      function showStep(i, moveFocus) {
+        steps.forEach((step, n) => { step.hidden = n !== i; });
+        current = i;
+        progressLabel.textContent = 'Question ' + (i + 1) + ' of ' + steps.length;
+        progressFill.style.width = ((i + 1) / steps.length) * 100 + '%';
+        if (moveFocus) steps[i].querySelector('.step-q').focus();
+      }
+
+      function stepIsValid(i) {
+        const fields = steps[i].querySelectorAll('input');
+        for (const field of fields) {
+          if (!field.checkValidity()) {
+            field.reportValidity();
+            return false;
+          }
+        }
+        return true;
+      }
+
+      function goNext() {
+        if (!stepIsValid(current)) return;
+        if (current < steps.length - 1) showStep(current + 1, true);
+      }
+
+      quizForm.querySelectorAll('[data-next]').forEach((btn) => btn.addEventListener('click', goNext));
+      quizForm.querySelectorAll('[data-back]').forEach((btn) => btn.addEventListener('click', () => showStep(current - 1, true)));
+
+      // Tapping an answer moves on by itself. Arrow keys only change the pick,
+      // so keyboard users can look through the options and press Next.
+      let lastInputWasPointer = false;
+      document.addEventListener('pointerdown', () => { lastInputWasPointer = true; });
+      document.addEventListener('keydown', () => { lastInputWasPointer = false; });
+      quizForm.querySelectorAll('.opt input').forEach((radio) => {
+        radio.addEventListener('change', () => {
+          if (!lastInputWasPointer) return;
+          const stepAtClick = current;
+          setTimeout(() => { if (current === stepAtClick) goNext(); }, 250);
+        });
+      });
+
+      quizForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        // Enter in a text box before the last step just moves on
+        if (current < steps.length - 1) { goNext(); return; }
+        if (!stepIsValid(current)) return;
+
+        const data = new FormData(quizForm);
+        const reasons = [];
+        Object.keys(NOT_QUALIFIED).forEach((key) => {
+          if (NOT_QUALIFIED[key].includes(data.get(key))) reasons.push(key + ': ' + data.get(key));
+        });
+        if (!inServiceArea(data.get('zip'))) reasons.push('zip outside service area');
+        const qualified = reasons.length === 0;
+
+        data.set('qualified', qualified ? 'Yes' : 'No');
+        if (!qualified) data.set('not_qualified_because', reasons.join('; '));
+        data.set('_subject', (qualified ? 'QUALIFIED' : 'Not qualified') + ': $19.99 inspection lead');
+
+        const submitBtn = quizForm.querySelector('.btn-submit');
+        const originalBtnHTML = submitBtn.innerHTML;
+        formError.hidden = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+
+        fetch(quizForm.action, {
+          method: 'POST',
+          body: data,
+          headers: { Accept: 'application/json' },
+        })
+          .then((response) => {
+            if (!response.ok) throw new Error('Submission failed');
+            // Only qualified leads fire generate_lead (the same conversion event thank-you.html sends),
+            // so Google Ads learns from the leads you actually want.
+            window.dataLayer = window.dataLayer || [];
+            if (qualified) {
+              window.dataLayer.push({ event: 'generate_lead', lead_type: 'quiz_qualified', page: 'landing/ceramic-coating-inspection', gclid: data.get('gclid') || undefined });
+            } else {
+              window.dataLayer.push({ event: 'quiz_not_qualified', page: 'landing/ceramic-coating-inspection' });
+            }
+
+            const firstName = String(data.get('name') || '').trim().split(/\s+/)[0];
+            document.querySelectorAll('[data-first-name]').forEach((el) => { el.textContent = firstName ? ', ' + firstName : ''; });
+            quizForm.hidden = true;
+            document.getElementById('quizProgress').hidden = true;
+            const result = document.getElementById(qualified ? 'resultYes' : 'resultNo');
+            result.hidden = false;
+            result.focus();
+          })
+          .catch(() => {
+            formError.hidden = false;
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHTML;
+          });
+      });
+
+      showStep(0, false);
+
+      // Tell GTM which CTA (nav, main or mobile bar) people click. Same event as the video page,
+      // so the two pages compare side by side (the page field tells them apart).
+      document.querySelectorAll('[data-cta]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: 'vsl_cta_click', cta: link.dataset.cta, page: 'landing/ceramic-coating-inspection' });
+        });
+      });
+    </script>
+
+    <!-- Google Tag Manager: loaded after first paint so it can't block LCP -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WQ2KM3ZD');</script>
+    <!-- End Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17691480552"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-17691480552', {
+        'phone_conversion_number': '(480) 799-7248'
+      });
+    </script>
+  </body>
+</html>
